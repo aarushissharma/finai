@@ -1,0 +1,17 @@
+export const MOCK_TRANSACTIONS = [
+  { id: 1,  vendor: "Whole Foods",      amount: -54.32, category: "Food",          date: "May 12", suspicious: false },
+  { id: 2,  vendor: "Spotify",          amount: -9.99,  category: "Subscriptions", date: "May 11", suspicious: false },
+  { id: 3,  vendor: "Uber Eats",        amount: -23.45, category: "Food",          date: "May 11", suspicious: false },
+  { id: 4,  vendor: "Venmo · Jake",     amount: 120.00, category: "Income",        date: "May 10", suspicious: false },
+  { id: 5,  vendor: "Hulu",             amount: -17.99, category: "Subscriptions", date: "May 10", suspicious: false },
+  { id: 6,  vendor: "Amazon",           amount: -34.99, category: "Shopping",      date: "May 9",  suspicious: false },
+  { id: 7,  vendor: "XFER-9921 LLC",    amount: -47.00, category: "Unknown",       date: "May 9",  suspicious: true  },
+  { id: 8,  vendor: "Starbucks",        amount: -6.75,  category: "Food",          date: "May 8",  suspicious: false },
+  { id: 9,  vendor: "Netflix",          amount: -15.49, category: "Subscriptions", date: "May 8",  suspicious: false },
+  { id: 10, vendor: "Campus Bookstore", amount: -89.00, category: "Education",     date: "May 7",  suspicious: false },
+  { id: 11, vendor: "Adobe CC",         amount: -54.99, category: "Subscriptions", date: "May 6",  suspicious: false },
+  { id: 12, vendor: "Duolingo Plus",    amount: -6.99,  category: "Subscriptions", date: "May 5",  suspicious: false },
+  { id: 13, vendor: "Venmo · Mom",      amount: 200.00, category: "Income",        date: "May 5",  suspicious: false },
+  { id: 14, vendor: "Shell Gas",        amount: -41.20, category: "Transport",     date: "May 4",  suspicious: false },
+  { id: 15, vendor: "Discord Nitro",    amount: -9.99,  category: "Subscriptions", date: "May 3",  suspicious: false },
+];

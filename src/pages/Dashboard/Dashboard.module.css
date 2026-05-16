@@ -1,0 +1,278 @@
+.root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0 40px 24px;
+  overflow: hidden;
+}
+
+/* ── Topbar ── */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 28px 0 20px;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin-right: auto;
+}
+
+.logoDot { color: var(--green); }
+
+.greeting {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.agentPill {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  backdrop-filter: var(--glass-blur);
+}
+
+.agentPillDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green-glow);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* ── Hero ── */
+.hero {
+  flex-shrink: 0;
+  margin-bottom: 20px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+}
+
+.heroLoaded {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.heroTitle {
+  font-size: clamp(20px, 2.5vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.heroAccent { color: var(--green); }
+
+.heroSub {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ── Bento grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ── Agent card ── */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 24px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: var(--glass-blur);
+  text-align: left;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    border-color var(--t-fast),
+    transform var(--t-fast) var(--ease-spring);
+  animation: fadeUp 0.5s var(--ease-out) both;
+}
+
+.card:hover {
+  transform: translateY(-3px) scale(1.01);
+}
+
+/* ── Card glow layer ── */
+.cardGlow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.cardGlowVisible { opacity: 1; }
+
+/* ── Aura variants — border + glow color ── */
+.aura-green  { border-color: var(--green-border); }
+.aura-green  .cardGlow { background: radial-gradient(ellipse at 0% 0%, var(--green-dim) 0%, transparent 70%); }
+.aura-green  .cardIcon { color: var(--green); }
+
+.aura-orange { border-color: var(--orange-border); }
+.aura-orange .cardGlow { background: radial-gradient(ellipse at 0% 0%, var(--orange-dim) 0%, transparent 70%); }
+.aura-orange .cardIcon { color: var(--orange); }
+
+.aura-blue   { border-color: var(--blue-border); }
+.aura-blue   .cardGlow { background: radial-gradient(ellipse at 0% 0%, var(--blue-dim) 0%, transparent 70%); }
+.aura-blue   .cardIcon { color: var(--blue); }
+
+.aura-purple { border-color: rgba(167, 139, 250, 0.20); }
+.aura-purple .cardGlow { background: radial-gradient(ellipse at 0% 0%, rgba(167, 139, 250, 0.08) 0%, transparent 70%); }
+.aura-purple .cardIcon { color: #A78BFA; }
+
+.aura-red    { border-color: var(--red-border); }
+.aura-red    .cardGlow { background: radial-gradient(ellipse at 0% 0%, var(--red-dim) 0%, transparent 70%); }
+.aura-red    .cardIcon { color: var(--red); }
+
+.aura-neutral { border-color: var(--border-2); }
+.aura-neutral .cardGlow { background: radial-gradient(ellipse at 0% 0%, rgba(255,255,255,0.04) 0%, transparent 70%); }
+.aura-neutral .cardIcon { color: var(--text-secondary); }
+
+/* ── Card internals ── */
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.cardIcon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.cardStatus {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.statusOk {
+  background: var(--green-dim);
+  color: var(--green);
+  border: 1px solid var(--green-border);
+}
+
+.statusWarn {
+  background: var(--orange-dim);
+  color: var(--orange);
+  border: 1px solid var(--orange-border);
+}
+
+.cardStat {
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+  line-height: 1;
+  margin-bottom: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cardStatSub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.cardDetail {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  flex: 1;
+}
+
+.cardCta {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 14px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.cardCtaVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Live ticker ── */
+.ticker {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.tickerDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  flex-shrink: 0;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.tickerLabel {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  flex-shrink: 0;
+}
+
+.tickerScroll {
+  display: flex;
+  gap: 48px;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
+
+.tickerItem {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  animation: tickerMove 20s linear infinite;
+}
+
+@keyframes tickerMove {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}

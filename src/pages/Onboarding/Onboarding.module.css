@@ -1,0 +1,245 @@
+.root {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  overflow: hidden;
+}
+
+/* ── Progress bar ── */
+.progressTrack {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--green);
+  border-radius: 0 2px 2px 0;
+  transition: width 0.6s var(--ease-out);
+  box-shadow: 0 0 12px var(--green-glow);
+}
+
+/* ── Logo ── */
+.logo {
+  position: absolute;
+  top: 32px;
+  left: 40px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.logoDot {
+  color: var(--green);
+}
+
+/* ── Step content ── */
+.content {
+  width: 100%;
+  max-width: 540px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.enter {
+  animation: fadeUp 0.4s var(--ease-out) both;
+}
+
+.exit {
+  opacity: 0;
+  transform: translateY(-12px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* ── Eyebrow ── */
+.eyebrow {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 16px;
+}
+
+/* ── Question ── */
+.question {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+/* ── Sub ── */
+.sub {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 40px;
+}
+
+/* ── Text / number input ── */
+.inputWrap {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border-bottom: 1.5px solid var(--border-2);
+  padding-bottom: 12px;
+  margin-bottom: 32px;
+  transition: border-color var(--t-fast);
+}
+
+.inputWrap:focus-within {
+  border-color: var(--green);
+}
+
+.prefix {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--green);
+  margin-right: 8px;
+  line-height: 1;
+}
+
+.input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 36px;
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  caret-color: var(--green);
+}
+
+.input::placeholder {
+  color: var(--text-ghost);
+}
+
+/* Hide number input arrows */
+.input[type='number']::-webkit-outer-spin-button,
+.input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+.continueBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  background: var(--green);
+  border-radius: var(--radius-sm);
+  color: #000;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: opacity var(--t-fast), transform var(--t-fast);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.continueBtn:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.arrow {
+  font-size: 15px;
+}
+
+/* ── Choice buttons ── */
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.choiceBtn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 14px;
+  text-align: left;
+  backdrop-filter: var(--glass-blur);
+  transition:
+    background var(--t-fast),
+    border-color var(--t-fast),
+    color var(--t-fast),
+    transform var(--t-fast);
+}
+
+.choiceBtn:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-2);
+  color: var(--text-primary);
+  transform: translateX(4px);
+}
+
+.choiceDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--border-2);
+  flex-shrink: 0;
+  transition: background var(--t-fast);
+}
+
+.choiceBtn:hover .choiceDot {
+  background: var(--green);
+}
+
+/* ── Step counter ── */
+.stepCounter {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+}
+
+/* ── Finishing screen ── */
+.finishing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  animation: fadeUp 0.5s var(--ease-out) both;
+}
+
+.finishingIcon {
+  font-size: 40px;
+  color: var(--green);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.finishingTitle {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.finishingSub {
+  font-size: 15px;
+  color: var(--text-secondary);
+  max-width: 360px;
+  line-height: 1.6;
+}

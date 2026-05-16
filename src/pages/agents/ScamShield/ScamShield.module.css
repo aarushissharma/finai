@@ -1,0 +1,152 @@
+.root { --agent-color: var(--red); }
+
+.root {
+  min-height: 100vh;
+  height: 100%;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  color: var(--text-primary);
+  background:
+    radial-gradient(circle at top left, color-mix(in srgb, var(--agent-color) 14%, transparent), transparent 34%),
+    radial-gradient(circle at bottom right, rgba(255,255,255,0.04), transparent 30%),
+    var(--surface-0, #080808);
+}
+
+.back {
+  width: fit-content;
+  padding: 7px 0;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  cursor: pointer;
+  text-align: left;
+  margin-bottom: 8px;
+  transition: color var(--t-fast), transform var(--t-fast);
+}
+.back:hover { color: var(--text-primary); transform: translateX(-2px); }
+
+.eyebrow {
+  width: fit-content;
+  padding: 6px 10px;
+  border: 1px solid color-mix(in srgb, var(--agent-color) 28%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--agent-color) 9%, transparent);
+  color: var(--agent-color);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 2px 0 0;
+  max-width: 760px;
+  color: var(--text-primary);
+  font-size: clamp(30px, 4.5vw, 48px);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+.dot { color: var(--agent-color); }
+.sub {
+  max-width: 680px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 0 12px;
+}
+
+.list { display: flex; flex-direction: column; gap: 12px; }
+.row,
+.card,
+.alertCard,
+.goalCard,
+.surplusCard,
+.chatArea {
+  position: relative;
+  overflow: hidden;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: 0 18px 60px rgba(0,0,0,0.25);
+}
+.row::before,
+.card::before,
+.alertCard::before,
+.goalCard::before,
+.surplusCard::before,
+.chatArea::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255,255,255,0.06), transparent 34%);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  transition: border-color var(--t-fast), transform var(--t-fast), background var(--t-fast);
+}
+.row:hover { border-color: color-mix(in srgb, var(--agent-color) 38%, var(--glass-border)); transform: translateY(-1px); }
+
+.vendor,
+.catName { flex: 1; font-size: 14px; color: var(--text-primary); }
+.amount,
+.catSpent { font-size: 15px; font-weight: 700; color: var(--agent-color); font-variant-numeric: tabular-nums; }
+.catBudget { font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+.cancelBtn,
+.approveBtn,
+.disputeBtn,
+.safeBtn,
+.sendBtn {
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: opacity var(--t-fast), transform var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+.cancelBtn,
+.safeBtn {
+  padding: 8px 14px;
+  background: transparent;
+  border: 1px solid var(--border-2);
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.cancelBtn:hover,
+.safeBtn:hover { border-color: var(--agent-color); color: var(--agent-color); transform: translateY(-1px); }
+.approveBtn,
+.disputeBtn,
+.sendBtn {
+  padding: 12px 24px;
+  background: var(--agent-color);
+  border: none;
+  color: #000;
+  font-size: 13px;
+  font-weight: 750;
+}
+.approveBtn:hover,
+.disputeBtn:hover,
+.sendBtn:hover { opacity: 0.86; transform: translateY(-1px); }
+
+@media (max-width: 720px) {
+  .root { padding: 24px; }
+  .title { font-size: clamp(28px, 10vw, 40px); }
+  .row { align-items: flex-start; flex-wrap: wrap; }
+}
+
+.alertCard { padding: 24px; background: var(--red-dim); border-color: var(--red-border); display: flex; flex-direction: column; gap: 10px; }
+.alertTop { display: flex; justify-content: space-between; align-items: center; }
+.alertVendor, .alertAmount { font-size: 15px; font-weight: 700; color: var(--red); font-variant-numeric: tabular-nums; }
+.alertDesc { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+.alertActions { display: flex; gap: 10px; flex-wrap: wrap; }
+.disputeBtn { background: var(--red); color: #000; }
